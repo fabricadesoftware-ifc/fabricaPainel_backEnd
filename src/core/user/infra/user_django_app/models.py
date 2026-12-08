@@ -61,6 +61,9 @@ class User(AbstractUser):
     user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICE, default=STUDENT, db_index=True)
     is_management = models.BooleanField(default=False)
     is_confirmed = models.BooleanField(default=False, db_index=True)
+    # LGPD: versão dos termos de uso/política de privacidade que a pessoa aceitou, e quando
+    termos_versao = models.CharField("versão dos termos aceita", max_length=20, null=True, blank=True)
+    termos_aceitos_em = models.DateTimeField("termos aceitos em", null=True, blank=True)
     specialities = models.ManyToManyField('Specialty', blank=True, related_name="users")
 
     USERNAME_FIELD = "email"

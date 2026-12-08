@@ -177,6 +177,7 @@ class CustomUserAdmin(UserAdmin):
             {"fields": ("is_staff", "is_active", "groups", "user_permissions")},
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
+        ("Termos (LGPD)", {"fields": ("termos_versao", "termos_aceitos_em")}),
     )
 
     add_fieldsets = (
@@ -215,7 +216,7 @@ class CustomUserAdmin(UserAdmin):
         "Exemplos: 'joao', '2info1', '2025'"
     )
     ordering = ("email",)
-    readonly_fields = ["date_joined", "last_login", "is_evaluator_display"]
+    readonly_fields = ["date_joined", "last_login", "is_evaluator_display", "termos_versao", "termos_aceitos_em"]
 
 
 @admin.register(Specialty)

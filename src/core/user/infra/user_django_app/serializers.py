@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.contrib.auth import authenticate
@@ -60,6 +61,10 @@ class UserRetrieveSerializer(serializers.Serializer):
         )
         if not can_see_management:
             data.pop("is_management", None)
+
+        # LGPD: se a pessoa já aceitou a versão atual dos termos. Só ela mesma vê.
+        if viewer and getattr(viewer, "is_authenticated", False) and viewer.id == instance.id:
+            data["termos_aceitos"] = instance.termos_versao == settings.TERMOS_VERSAO
 
         return data
     
