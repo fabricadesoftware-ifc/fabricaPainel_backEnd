@@ -31,4 +31,4 @@ existia antes e está sendo retomado, então o texto não passa por aprovação 
   a janela NÃO fala de gravação (isso fica nos termos). `__metricasUsuario(id)` só com `termos_aceitos`.
 - Texto: controlador IFC Campus Araquari; Fábrica de Software (programa de pesquisa e extensão) opera o sistema;
   dados coletados, finalidade, gravação de navegação (só logados, 2 dias, sem senhas/dados pessoais),
-  Matomo, direitos do titular (art. 18), contato. Contato do encarregado: `[preencher]`.
+  Matomo, direitos do titular (art. 18), contato. Contato: fabricadesoftware.araquari@ifc.edu.br (o mesmo da página de suporte).
