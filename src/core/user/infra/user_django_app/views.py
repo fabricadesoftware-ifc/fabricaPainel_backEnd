@@ -1,3 +1,6 @@
+from django.conf import settings
+from django.utils import timezone
+from rest_framework.decorators import action
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 from drf_spectacular.utils import extend_schema
 from rest_framework_simplejwt.views import TokenObtainPairView
@@ -54,6 +57,14 @@ class UserViewSet(ModelViewSet):
         if not _is_privileged(self.request.user):
             return UserPublicSerializer
         return UserSerializer
+
+    @action(detail=False, methods=["post"], url_path="aceitar-termos", permission_classes=[IsAuthenticated])
+    def aceitar_termos(self, request):
+        """LGPD: registra que a pessoa logada aceitou a versão atual dos termos de uso e da privacidade."""
+        User.objects.filter(id=request.user.id).update(
+            termos_versao=settings.TERMOS_VERSAO, termos_aceitos_em=timezone.now()
+        )
+        return Response({"termos_aceitos": True, "termos_versao": settings.TERMOS_VERSAO})
 
     def get_queryset(self):
         qs = super().get_queryset()

@@ -201,6 +201,10 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
+# LGPD: versão atual dos termos de uso e da política de privacidade (front: /termos e /privacidade).
+# Ao mudar o texto, suba a versão: todo mundo precisa aceitar de novo.
+TERMOS_VERSAO = "2026-12"
+
 LANGUAGE_CODE = "pt-br"
 
 TIME_ZONE = "America/Sao_Paulo"
